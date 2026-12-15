@@ -305,6 +305,7 @@ def main():
                 f"and submit FAST - slots disappear in seconds!"
             )
             send_email(subject, body)
+          send_telegram(body)
 
         # Small pause between profiles to avoid hammering the site back-to-back
         human_delay(1.5, 3)
