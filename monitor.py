@@ -158,7 +158,29 @@ def check_appointments(driver, profile: dict, log) -> tuple[bool, str]:
         log("No calendar element found either - assuming no slots.")
         return False, driver.current_url
 
+def send_telegram(message: str) -> None:
+    import requests
 
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "")
+
+    if not token or not chat_id:
+        print("Telegram not configured - skipping notification.")
+        return
+
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+
+    try:
+        requests.post(
+            url,
+            json={
+                "chat_id": chat_id,
+                "text": message,
+            },
+            timeout=30,
+        )
+    except Exception as e:
+        print(f"Telegram send error: {e}")
 def send_email(subject: str, body: str) -> None:
     if not SMTP_USER or not SMTP_PASS or not ALERT_TO:
         print("Email not configured - skipping notification.")
